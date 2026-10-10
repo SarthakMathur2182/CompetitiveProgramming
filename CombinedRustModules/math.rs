@@ -134,23 +134,6 @@ pub mod math {
     {
         pow_with_identity(base, exp, T::one())
     }
-
-    // Credits: https://codeforces.com/blog/entry/91800
-    pub fn gcd<T: Default + Rem<Output = T> + PartialEq + Copy>(a: T, b: T) -> T {
-        if b == T::default() {
-            return a;
-        }
-        gcd(b, a % b)
-    }
-
-    pub fn lcm<
-        T: Default + Rem<Output = T> + PartialEq + Copy + Div<Output = T> + Mul<Output = T>,
-    >(
-        a: T,
-        b: T,
-    ) -> T {
-        a / gcd(a, b) * b
-    }
 }
 use custom_math_traits::*;
 use math::*;

@@ -51,14 +51,14 @@ pub mod li_chao_tree {
 
     impl<
         T: Default
-        + Copy
-        + Clone
-        + Ord
-        + Mul<Output = T>
-        + Add<Output = T>
-        + RoundedMidpoint
-        + MultiplicativeIdentity
-        + PartialOrd,
+            + Copy
+            + Clone
+            + Ord
+            + Mul<Output = T>
+            + Add<Output = T>
+            + RoundedMidpoint
+            + MultiplicativeIdentity
+            + PartialOrd,
         const FINDING_MAX: bool,
     > LiChaoTree<T, FINDING_MAX>
     {
@@ -204,7 +204,6 @@ pub mod li_chao_tree {
             let mut r = self.max_x;
             let mut ans = self.border_y;
             loop {
-                // assert!((l..=r).contains(&x));
                 let new_val = self.tree[i].line.eval(x);
                 ans = if (ans > new_val) == FINDING_MAX {
                     ans

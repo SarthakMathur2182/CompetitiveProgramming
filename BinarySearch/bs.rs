@@ -27,6 +27,7 @@ pub mod bs {
     {
     }
 
+    /// Returns the answer in the range `[l..=r + 1]`, so ensure `r + 1` is a valid value for `T`.
     pub fn first_true<T, F>(mut l: T, mut r: T, mut predicate: F) -> T
     where
         T: BinarySearchRangeType,
@@ -45,6 +46,7 @@ pub mod bs {
         r
     }
 
+    /// Returns the answer in the range `[l - 1..=r]`, so ensure `l - 1` is a valid value for `T`.
     pub fn last_false<T, F>(l: T, r: T, predicate: F) -> T
     where
         T: BinarySearchRangeType,
@@ -53,6 +55,7 @@ pub mod bs {
         first_true(l, r, predicate) - T::one()
     }
 
+    /// Returns the answer in the range `[l..=r + 1]`, so ensure `r + 1` is a valid value for `T`.
     pub fn first_false<T, F>(l: T, r: T, mut predicate: F) -> T
     where
         T: BinarySearchRangeType,
@@ -61,6 +64,7 @@ pub mod bs {
         first_true(l, r, |t| !predicate(t))
     }
 
+    /// Returns the answer in the range `[l - 1..=r]`, so ensure `l - 1` is a valid value for `T`.
     pub fn last_true<T, F>(l: T, r: T, mut predicate: F) -> T
     where
         T: BinarySearchRangeType,

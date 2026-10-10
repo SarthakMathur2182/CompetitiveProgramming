@@ -17,12 +17,14 @@ pub mod fenwick {
             }
         }
 
-        pub fn add(&mut self, mut i: usize, x: T) {
+        fn _sum(&self, mut i: usize) -> T {
+            let mut ans = T::default();
             i += 1;
-            while i < self.tree.len() {
-                self.tree[i] += x;
-                i += i & (!i + 1);
+            while i > 0 {
+                ans += self.tree[i];
+                i -= i & i.wrapping_neg();
             }
+            ans
         }
 
         pub fn sum<R: RangeBounds<usize>>(&self, range: R) -> T {
@@ -34,14 +36,12 @@ pub mod fenwick {
             ans
         }
 
-        fn _sum(&self, mut i: usize) -> T {
-            let mut ans = T::default();
+        pub fn add(&mut self, mut i: usize, x: T) {
             i += 1;
-            while i > 0 {
-                ans += self.tree[i];
-                i -= i & (!i + 1);
+            while i < self.tree.len() {
+                self.tree[i] += x;
+                i += i & i.wrapping_neg();
             }
-            ans
         }
 
         pub fn update(&mut self, i: usize, mut x: T) {

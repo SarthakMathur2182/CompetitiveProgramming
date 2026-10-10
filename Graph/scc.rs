@@ -5,7 +5,6 @@ pub mod scc {
     use super::graph::*;
 
     pub struct SCC<T: Clone + Eq + PartialEq + Default> {
-        pub n: usize,
         pub components: Vec<Vec<u32>>,
         /// The index of the component the node is part of
         pub group: Vec<u32>,
@@ -27,7 +26,6 @@ pub mod scc {
             }
 
             let mut scc = Self {
-                n: g.n,
                 components: Vec::new(),
                 group: vec![0; g.n],
                 // condensed_graph: Graph::new(g.n, g.edges.len()),
@@ -44,11 +42,13 @@ pub mod scc {
             scc
         }
 
-        pub fn init(&mut self, adj: Vec<Vec<usize>>, rev_adj: Vec<Vec<usize>>) {
+        fn init(&mut self, adj: Vec<Vec<usize>>, rev_adj: Vec<Vec<usize>>) {
+            let n = adj.len();
+
             // The nodes in order of out time
-            let mut nodes = Vec::with_capacity(self.n);
-            let mut vis = vec![false; self.n];
-            for u in 0..self.n {
+            let mut nodes = Vec::with_capacity(n);
+            let mut vis = vec![false; n];
+            for u in 0..n {
                 if !vis[u] {
                     Self::dfs(u, &mut vis, &mut nodes, &adj);
                 }
@@ -82,6 +82,11 @@ pub mod scc {
                     self.dfs2(v, group_idx, vis, adj);
                 }
             }
+        }
+
+        #[inline]
+        pub fn number_of_components(&self) -> usize {
+            self.components.len()
         }
     }
 }

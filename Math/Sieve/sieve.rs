@@ -4,37 +4,28 @@ pub mod sieve {
     use std::fmt::Debug;
 
     pub struct Sieve<const N: usize> {
-        is_prime: Vec<bool>,
         primes: Vec<u32>,
         spf: Vec<u32>,
     }
 
     impl<const N: usize> Sieve<N> {
         pub fn new() -> Self {
-            let mut is_prime = vec![true; N + 1];
             let mut primes = Vec::with_capacity(N + 1);
             let mut spf: Vec<u32> = (0..N as u32 + 1).collect();
-            is_prime[0] = false;
-            is_prime[1] = false;
             for i in 2..=N {
-                if !is_prime[i] {
+                let i_u32 = i as u32;
+                if spf[i] != i_u32 {
                     continue;
                 }
-                primes.push(i as u32);
+
+                primes.push(i_u32);
                 for j in (i * i..=N).step_by(i) {
-                    if is_prime[j] {
-                        is_prime[j] = false;
-                        spf[j] = i as u32;
-                    }
+                    spf[j] = spf[j].min(i_u32);
                 }
             }
             primes.shrink_to_fit();
 
-            Self {
-                is_prime,
-                primes,
-                spf,
-            }
+            Self { primes, spf }
         }
 
         pub fn is_prime<T>(&self, n: T) -> bool
@@ -49,7 +40,7 @@ pub mod sieve {
                 n,
                 N
             );
-            self.is_prime[n]
+            self.spf[n] == n as u32
         }
 
         pub fn is_prime_big<T>(&self, n: T) -> bool
@@ -64,9 +55,14 @@ pub mod sieve {
                 n,
                 N * N
             );
-            for &p in &self.primes {
-                if n % p as u64 == 0 {
+            let rt = n.isqrt();
+            for p in &self.primes {
+                let p = *p as u64;
+                if n % p == 0 {
                     return false;
+                }
+                if p >= rt {
+                    break;
                 }
             }
             true

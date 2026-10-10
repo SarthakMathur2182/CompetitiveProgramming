@@ -25,6 +25,7 @@ pub mod dsu {
             self.nodes[a] as usize
         }
 
+        #[inline]
         pub fn size(&mut self, a: usize) -> usize {
             let par = self.parent(a);
             -self.nodes[par] as usize
@@ -46,6 +47,7 @@ pub mod dsu {
             true
         }
 
+        #[inline]
         pub fn number_of_components(&self) -> usize {
             self.number_of_components as usize
         }
@@ -60,9 +62,12 @@ pub mod dsu {
         }
     }
 
-    /// As a general pattern, the functions returning true/false tells if the operation was done.
-    /// Merge will return false if the nodes were already connected.
-    /// Rollback will return false if there is nothing to rollback. So you can add assertions accordingly.
+    /// As a general pattern, the functions returning true/false tells if the operation was done.\
+    /// For example:
+    /// - Merge will return false if the nodes were already connected.
+    /// - Rollback will return false if there is nothing to rollback.
+    ///
+    /// So you can add assertions accordingly.
     pub struct DSURollback {
         nodes: Vec<i32>,
         history: Vec<(u32, u32, i32)>,

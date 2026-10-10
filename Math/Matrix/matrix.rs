@@ -20,12 +20,16 @@ pub mod matrix {
     }
 
     impl<T: Clone + Default> Matrix<T> {
-        pub fn zero(n: usize, m: usize) -> Self {
+        pub fn new(mat: Vec<Vec<T>>) -> Self {
             Self {
-                n,
-                m,
-                mat: vec![vec![T::default(); m]; n],
+                n: mat.len(),
+                m: if mat.is_empty() { 0 } else { mat[0].len() },
+                mat,
             }
+        }
+
+        pub fn zero(n: usize, m: usize) -> Self {
+            Self::new(vec![vec![T::default(); m]; n])
         }
 
         pub fn identity(n: usize) -> Self

@@ -3,11 +3,9 @@ pub mod lca {
     use std::convert::TryInto;
 
     pub struct BinaryLifting {
-        pub n: usize,
         /// `up[lg]` exists
         pub lg: usize,
-        pub up: Vec<Vec<u32>>,
-        /// TODO: Learn properly about lifetime and see if you can use a reference
+        up: Vec<Vec<u32>>,
         pub depth: Vec<u32>,
     }
 
@@ -15,13 +13,15 @@ pub mod lca {
         /// Assuming `par[root] = root`.
         ///
         /// The `depth` is required for lca.
-        pub fn from_parent_and_depth<T: TryInto<u32> + Copy>(par: &[T], depth: &[T]) -> Self {
+        pub fn from_parent_and_depth<T: TryInto<u32>>(par: &[T], depth: &[T]) -> Self {
             let n = par.len();
             let lg = n.ilog2() as usize;
             let mut up = vec![vec![0; n]; lg + 1];
             for u in 0..n {
-                unsafe {
-                    up[0][u] = par[u].try_into().unwrap_unchecked();
+                up[0][u] = if let Ok(parent) = par[u].try_into() {
+                    parent
+                } else {
+                    panic!("Value for parent not fitting in u32!");
                 }
             }
             for l in 1..=lg {
@@ -32,12 +32,11 @@ pub mod lca {
 
             unsafe {
                 Self {
-                    n,
                     lg,
                     up,
                     depth: depth
                         .iter()
-                        .map(|&x| x.try_into().unwrap_unchecked())
+                        .map(|x| x.try_into().unwrap_unchecked())
                         .collect(),
                 }
             }

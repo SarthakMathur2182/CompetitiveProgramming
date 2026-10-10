@@ -378,5 +378,7 @@ impl Modulo for Mod1e9_7 {
 }
 // type Mint = ModInt<Mod1e9_7>;
 
-// This cannot be initialized globally (at least not directly)
-// let comb: Combinatorics<Mod1e9_7, N> = Combinatorics::new();
+// Initialize N before using it.
+// const N: usize = 0;
+// static COMB: std::sync::LazyLock<Combinatorics<Mod1e9_7, N>> =
+//     std::sync::LazyLock::new(|| Combinatorics::new());
