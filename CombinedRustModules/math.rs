@@ -2,7 +2,7 @@
 ///
 /// Contains the math traits and some common utils.
 pub mod math {
-    use std::ops::{BitAnd, Div, Mul, Rem, ShrAssign};
+    use std::ops::{BitAnd, Mul, ShrAssign};
 
     pub mod custom_math_traits {
         pub trait MultiplicativeIdentity {

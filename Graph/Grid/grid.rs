@@ -20,7 +20,7 @@ pub mod grid {
     pub static DIR_GRID_DIAGONAL: [(isize, isize); 4] = [(1, 1), (-1, 1), (-1, -1), (1, -1)];
 
     pub static DIR_CHESS_KNIGHT: [(isize, isize); 8] = [
-        (1, 2isize),
+        (1, 2),
         (-1, 2),
         (-2, -1),
         (-2, 1),
@@ -30,8 +30,20 @@ pub mod grid {
         (2, -1),
     ];
 
-    pub fn check_grid_bound(i: isize, j: isize, n: usize, m: usize) -> bool {
-        i >= 0 && i < n as isize && j >= 0 && j < m as isize
+    /// Takes the current coordinates and the direction to move, then returns the new coordinates if they're valid.
+    ///
+    /// Checks the bounds for the same.
+    pub fn get_grid_neighbor(
+        mut i: usize,
+        mut j: usize,
+        di: isize,
+        dj: isize,
+        n: usize,
+        m: usize,
+    ) -> Option<(usize, usize)> {
+        i = i.checked_add_signed(di)?;
+        j = j.checked_add_signed(dj)?;
+        if i < n && j < m { Some((i, j)) } else { None }
     }
 }
 use grid::*;

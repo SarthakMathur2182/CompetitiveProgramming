@@ -49,6 +49,10 @@ pub mod sieve {
             <T as TryInto<u64>>::Error: Debug,
         {
             let n = n.try_into().unwrap();
+            if n < self.spf.len() as u64 {
+                return self.spf[n as usize];
+            }
+
             assert!(
                 (N * N) as u64 >= n,
                 "Number {} is too big to check! Maximum number allowed: {}",
@@ -89,16 +93,24 @@ pub mod sieve {
             <T as TryInto<u64>>::Error: Debug,
         {
             let n = n.try_into().unwrap();
+            if n < self.spf.len() as u64 {
+                return self.spf[n as usize];
+            }
+
             assert!(
                 (N * N) as u64 >= n,
                 "Number {} is too big to check! Maximum number allowed: {}",
                 n,
                 N * N
             );
+            let rt = n.isqrt();
             for &p in &self.primes {
                 let p = p as u64;
                 if n % p == 0 {
                     return p;
+                }
+                if p >= rt {
+                    break;
                 }
             }
             n

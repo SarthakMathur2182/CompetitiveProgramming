@@ -1,4 +1,6 @@
 pub mod gcd {
+    use std::ops::{Div, Mul, Rem};
+
     pub fn gcd<T: Default + Rem<Output = T> + PartialEq + Copy>(a: T, b: T) -> T {
         if b == T::default() {
             return a;
@@ -32,3 +34,4 @@ pub mod gcd {
     //     (y1, x1 - y1 * (a / b), g)
     // }
 }
+use gcd::*;
