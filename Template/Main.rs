@@ -140,6 +140,17 @@ pub mod custom_io {
             }
             self.input_helper.trim().to_string()
         }
+
+        pub fn input_all(&mut self) -> String {
+            self.skip_whitespaces();
+            assert!(self.stored_next_byte.is_some(), "Input not found!");
+
+            self.input_helper.clear();
+            while let Some(c) = self.next_byte() {
+                self.input_helper.push(c as char);
+            }
+            self.input_helper.trim().to_string()
+        }
     }
 }
 use custom_io::Scanner;

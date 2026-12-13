@@ -40,7 +40,7 @@ pub mod sieve {
                 n,
                 N
             );
-            self.spf[n] == n as u32
+            n >= 2 && self.spf[n] == n as u32
         }
 
         pub fn is_prime_big<T>(&self, n: T) -> bool
@@ -49,15 +49,16 @@ pub mod sieve {
             <T as TryInto<u64>>::Error: Debug,
         {
             let n = n.try_into().unwrap();
-            if n < self.spf.len() as u64 {
-                return self.spf[n as usize];
+            let mx_u64 = N as u64;
+            if n <= mx_u64 {
+                return n >= 2 && self.spf[n as usize] as u64 == n;
             }
 
             assert!(
-                (N * N) as u64 >= n,
+                (mx_u64 * mx_u64) >= n,
                 "Number {} is too big to check! Maximum number allowed: {}",
                 n,
-                N * N
+                mx_u64 * mx_u64
             );
             let rt = n.isqrt();
             for p in &self.primes {
@@ -93,15 +94,16 @@ pub mod sieve {
             <T as TryInto<u64>>::Error: Debug,
         {
             let n = n.try_into().unwrap();
-            if n < self.spf.len() as u64 {
-                return self.spf[n as usize];
+            let mx_u64 = N as u64;
+            if n <= mx_u64 {
+                return self.spf[n as usize] as u64;
             }
 
             assert!(
-                (N * N) as u64 >= n,
+                mx_u64 >= n,
                 "Number {} is too big to check! Maximum number allowed: {}",
                 n,
-                N * N
+                mx_u64
             );
             let rt = n.isqrt();
             for &p in &self.primes {
@@ -122,3 +124,4 @@ pub mod sieve {
     }
 }
 use sieve::*;
+// static SIEVE:LazyLock<Sieve<N>> = LazyLock::new(|| Sieve::new());
